@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKIGAI Unisex Salon | Hair, Skin & Beauty Services</title>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+    <style>
+        :root {
+            --primary: #8B7355;
+            --primary-dark: #6B5344;
+            --secondary: #D4A574;
+            --accent: #E8DDD4;
+            --dark: #2C2C2C;
+            --light: #FAF8F5;
+            --white: #FFFFFF;
+            --success: #4CAF50;
+            --gradient: linear-gradient(135deg, #8B7355 0%, #D4A574 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 115, 85, 0.4);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('[images.unsplash.com](https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80)');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero-content {
+            color: var(--white);
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--white);
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-indicator i {
+            color: var(--white);
+            font-size: 2rem;
+            opacity: 0.8;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .underline {
+            width: 80px;
+            height: 3px;
+            background: var(--gradient);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .features-list i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--gradient);
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .service-card:hover .service-icon i {
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Offers Section */
+        .offers {
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offers::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="[w3.org](http://www.w3.org/2000/svg)" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>');
+            background-size: 100px;
+        }
+
+        .offers .section-header h2,
+        .offers .section-header p {
+            color: var(--white);
+        }
+
+        .offers .underline {
+            background: var(--white);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .offer-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: scale(1.03);
+        }
+
+        .offer-badge {
+            background: #FF6B6B;
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            transform: rotate(45deg);
+            width: 150px;
+            text-align: center;
+        }
+
+        .offer-content {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .offer-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .offer-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .offer-pricing {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .offer-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .offer-validity {
+            font-size: 0.85rem;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Booking Section */
+        .booking {
+            background: var(--white);
+        }
+
+        .booking-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--light);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .step.active {
+            color: var(--primary);
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-number {
+            background: var(--gradient);
+            color: var(--white);
+        }
+
+        .step.completed .step-number {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .booking-form {
+            display: none;
+        }
+
+        .booking-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-option {
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-option:hover {
+            border-color: var(--secondary);
+        }
+
+        .service-option.selected {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .service-option i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-option h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .service-option span {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .time-slot {
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .time-slot:hover {
+            border-color: var(--secondary);
+        }
+
+        .time-slot.selected {
+            background: var(--gradient);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .time-slot.unavailable {
+            background: #f0f0f0;
+            color: #999;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-back {
+            background: #e0e0e0;
+            color: var(--dark);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #d0d0d0;
+        }
+
+        /* Booking Summary */
+        .booking-summary {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .booking-summary h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .success-icon i {
+            font-size: 3rem;
+            color: var(--white);
+        }
+
+        .success-message h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .success-message p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-id {
+            background: var(--accent);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 1.5rem 0;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 115, 85, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--white);
+        }
+
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--secondary);
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .testimonial-role {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-stars {
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-info p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details i {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-details span {
+            color: #666;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-form-container {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-form-container h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-panel.active {
+            display: flex;
+        }
+
+        .admin-container {
+            background: var(--white);
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-header {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .close-admin {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .admin-tabs {
+            display: flex;
+            background: var(--light);
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .admin-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .admin-tab.active {
+            background: var(--white);
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .admin-content {
+            padding: 2rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .admin-table th {
+            background: var(--accent);
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .admin-table tr:hover {
+            background: var(--light);
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-confirmed {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .status-pending {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .status-completed {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .action-btn:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Customer Details Modal */
+        .customer-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .customer-modal.active {
+            display: flex;
+        }
+
+        .customer-details {
+            background: var(--white);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .customer-header {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .customer-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .customer-body {
+            padding: 2rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .detail-value {
+            color: var(--dark);
+        }
+
+        .customer-history {
+            margin-top: 1.5rem;
+        }
+
+        .customer-history h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .history-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .footer-section p {
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-hours {
+            list-style: none;
+        }
+
+        .footer-hours li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            color: #aaa;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--dark);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 9999;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: #F44336;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-container {
+                padding: 1.5rem;
+            }
+
+            .admin-table {
+                font-size: 0.85rem;
+            }
+
+            .admin-table th,
+            .admin-table td {
+                padding: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">IKI<span>GAI</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-btn" onclick="openAdminPanel()">Admin Panel</button>
+        <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your Best Self</h1>
+            <p>Experience premium hair, skin, and beauty services in a serene ambiance with our professional team dedicated to your care</p>
+            <div class="hero-btns">
+                <a href="#booking" class="btn-primary">Book Appointment</a>
+                <a href="#services" class="btn-secondary">Our Services</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header">
+            <h2>Welcome to IKIGAI</h2>
+            <div class="underline"></div>
+            <p>Where beauty meets purpose and every visit transforms you</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="[images.unsplash.com](https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80)" alt="Salon Interior">
+            </div>
+            <div class="about-text">
+                <h3>Your Journey to Beauty Begins Here</h3>
+                <p>IKIGAI, meaning "a reason for being," is more than just a salon – it's a sanctuary where we help you discover the most beautiful version of yourself. Our expert team combines artistry with care to deliver exceptional results.</p>
+                <p>With over 7 years of experience and training from industry leaders, we understand that every client is unique. Our personalized approach ensures that your individual needs are met with gentle care and attention.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> Trained by Jawed Habib professionals</li>
+                    <li><i class="fas fa-check-circle"></i> Premium products and tools</li>
+                    <li><i class="fas fa-check-circle"></i> Relaxing, luxurious ambiance</li>
+                    <li><i class="fas fa-check-circle"></i> Unisex services under one roof</li>
+                    <li><i class="fas fa-check-circle"></i> Personalized consultation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <div class="underline"></div>
+            <p>Comprehensive beauty solutions tailored to your needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" onclick="selectServiceForBooking('Hair Styling', 500)">
+                <div class="service-icon">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <h3>Hair Styling</h3>
+                <p>Expert cuts, styling, and treatments for all hair types</p>
+                <span class="service-price">From ₹500</span>
+            </div>
+            <div class="service-card" onclick="selectServiceForBooking('Hair Coloring', 1500)">
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>Hair Coloring</h3>
+                <p>Global colors, highlights, balayage, and creative coloring</p>
+                <span class="service-price">From ₹1,500</span>
+            </div>
+            <div class="service-card" onclick="selectServiceForBooking('Facial Treatment', 800)">
+                <div class="service-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <h3>Facial Treatments</h3>
+                <p>Rejuvenating facials for glowing, healthy skin</p>
+                <span class="service-price">From ₹800</span>
+            </div>
+            <div class="service-card" onclick="selectServiceForBooking('Skincare', 600)">
+                <div class="service-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Skincare</h3>
+                <p>Deep cleansing, exfoliation, and skin rejuvenation</p>
+                <span class="service-price">From ₹600</span>
+            </div>
+            <div class="service-card" onclick="selectServiceForBooking('Makeup', 2000)">
+                <div class="service-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>Makeup</h3>
+                <p>Bridal, party, and professional makeup services</p>
+                <span class="service-price">From ₹2,000</span>
+            </div>
+            <div class="service-card" onclick="selectServiceForBooking('Nail Care', 400)">
+                <div class="service-icon">
+                    <i class="fas fa-hand-sparkles"></i>
+                </div>
+                <h3>Nail Care</h3>
+                <p>Manicures, pedicures, and nail art designs</p>
+                <span class="service-price">From ₹400</span>
+            </div>
+            <div class="service-card" onclick="selectServiceForBooking('Hair Spa', 1000)">
+                <div class="service-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <h3>Hair Spa</h3>
+                <p>Deep conditioning and scalp treatments</p>
+                <span class="service-price">From ₹1,000</span>
+            </div>
+            <div class="service-card" onclick="selectServiceForBooking('Threading & Waxing', 100)">
+                <div class="service-icon">
+                    <i class="fas fa-feather"></i>
+                </div>
+                <h3>Threading & Waxing</h3>
+                <p>Precise hair removal services</p>
+                <span class="service-price">From ₹100</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers" id="offers">
+        <div class="section-header">
+            <h2>Special Offers</h2>
+            <div class="underline"></div>
+            <p>Exclusive deals crafted just for you</p>
+        </div>
+        <div class="offers-grid" id="offersGrid">
+            <!-- Offers will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <div class="section-header">
+            <h2>Book Your Appointment</h2>
+            <div class="underline"></div>
+            <p>Schedule your visit and let us pamper you</p>
+        </div>
+        <div class="booking-container">
+            <div class="booking-steps">
+                <div class="step active" id="step1">
+                    <span class="step-number">1</span>
+                    <span>Select Service</span>
+                </div>
+                <div class="step" id="step2">
+                    <span class="step-number">2</span>
+                    <span>Choose Date & Time</span>
+                </div>
+                <div class="step" id="step3">
+                    <span class="step-number">3</span>
+                    <span>Your Details</span>
+                </div>
+                <div class="step" id="step4">
+                    <span class="step-number">4</span>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Select Service -->
+            <div class="booking-form active" id="form1">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Select Your Service</h3>
+                <div class="service-options" id="serviceOptions">
+                    <div class="service-option" data-service="Hair Styling" data-price="500">
+                        <i class="fas fa-cut"></i>
+                        <h4>Hair Styling</h4>
+                        <span>₹500+</span>
+                    </div>
+                    <div class="service-option" data-service="Hair Coloring" data-price="1500">
+                        <i class="fas fa-palette"></i>
+                        <h4>Hair Coloring</h4>
+                        <span>₹1,500+</span>
+                    </div>
+                    <div class="service-option" data-service="Facial Treatment" data-price="800">
+                        <i class="fas fa-spa"></i>
+                        <h4>Facial Treatment</h4>
+                        <span>₹800+</span>
+                    </div>
+                    <div class="service-option" data-service="Skincare" data-price="600">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Skincare</h4>
+                        <span>₹600+</span>
+                    </div>
+                    <div class="service-option" data-service="Makeup" data-price="2000">
+                        <i class="fas fa-magic"></i>
+                        <h4>Makeup</h4>
+                        <span>₹2,000+</span>
+                    </div>
+                    <div class="service-option" data-service="Nail Care" data-price="400">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <h4>Nail Care</h4>
+                        <span>₹400+</span>
+                    </div>
+                    <div class="service-option" data-service="Hair Spa" data-price="1000">
+                        <i class="fas fa-water"></i>
+                        <h4>Hair Spa</h4>
+                        <span>₹1,000+</span>
+                    </div>
+                    <div class="service-option" data-service="Threading & Waxing" data-price="100">
+                        <i class="fas fa-feather"></i>
+                        <h4>Threading & Waxing</h4>
+                        <span>₹100+</span>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button class="btn-primary" onclick="nextStep(1)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Date & Time -->
+            <div class="booking-form" id="form2">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Choose Date & Time</h3>
+                <div class="form-group">
+                    <label>Select Date</label>
+                    <input type="date" id="bookingDate" min="" onchange="updateTimeSlots()">
+                </div>
+                <div class="form-group">
+                    <label>Available Time Slots</label>
+                    <div class="time-slots" id="timeSlots">
+                        <div class="time-slot" data-time="09:00 AM">09:00 AM</div>
+                        <div class="time-slot" data-time="10:00 AM">10:00 AM</div>
+                        <div class="time-slot" data-time="11:00 AM">11:00 AM</div>
+                        <div class="time-slot" data-time="12:00 PM">12:00 PM</div>
+                        <div class="time-slot" data-time="02:00 PM">02:00 PM</div>
+                        <div class="time-slot" data-time="03:00 PM">03:00 PM</div>
+                        <div class="time-slot" data-time="04:00 PM">04:00 PM</div>
+                        <div class="time-slot" data-time="05:00 PM">05:00 PM</div>
+                        <div class="time-slot" data-time="06:00 PM">06:00 PM</div>
+                        <div class="time-slot" data-time="07:00 PM">07:00 PM</div>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button class="btn-back" onclick="prevStep(2)">Back</button>
+                    <button class="btn-primary" onclick="nextStep(2)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Customer Details -->
+            <div class="booking-form" id="form3">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Your Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="firstName" placeholder="Enter your first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="lastName" placeholder="Enter your last name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Special Requests or Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Any specific requirements or allergies we should know about?"></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button class="btn-back" onclick="prevStep(3)">Back</button>
+                    <button class="btn-primary" onclick="nextStep(3)">Review Booking</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="booking-form" id="form4">
+                <div class="booking-summary">
+                    <h4>Booking Summary</h4>
+                    <div class="summary-item">
+                        <span>Service</span>
+                        <span id="summaryService">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date</span>
+                        <span id="summaryDate">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Time</span>
+                        <span id="summaryTime">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Name</span>
+                        <span id="summaryName">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Contact</span>
+                        <span id="summaryContact">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Estimated Price</span>
+                        <span id="summaryPrice">-</span>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button class="btn-back" onclick="prevStep(4)">Back</button>
+                    <button class="btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="booking-form" id="formSuccess">
+                <div class="success-message">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3>Booking Confirmed!</h3>
+                    <p>Thank you for choosing IKIGAI Salon.</p>
+                    <p>We've sent a confirmation to your email and phone.</p>
+                    <div class="booking-id" id="bookingIdDisplay">
+                        Booking ID: #IKG-XXXXX
+                    </div>
+                    <p style="color: #888; font-size: 0.9rem;">Please arrive 10 minutes before your appointment</p>
+                    <button class="btn-primary" onclick="resetBooking()" style="margin-top: 1.5rem;">Book Another Appointment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <h2>Our Work</h2>
+            <div class="underline"></div>
+            <p>A glimpse of the transformations we create</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="[images.unsplash.com](https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80)" alt="Hair Styling">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="[images.unsplash.com](https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80)" alt="Makeup">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="[images.unsplash.com](https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80)" alt="Nail Art">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="[images.unsplash.com](https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80)" alt="Facial">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="[images.unsplash.com](https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80)" alt="Salon">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>What Our Clients Say</h2>
+            <div class="underline"></div>
+            <p>Real experiences from our valued customers</p>
+        </div>
+        <div class="testimonials-slider">
+            <div class="testimonial active">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <img src="[randomuser.me](https://randomuser.me/api/portraits/women/44.jpg)" alt="Dalia" class="testimonial-image">
+                <p class="testimonial-text">"I recently visited IKIGAI Salon for hair styling and makeup before a wedding, and I couldn't be happier with the results! The team is incredibly talented, friendly, and attentive to what you need."</p>
+                <p class="testimonial-author">Dalia Mondol</p>
+                <p class="testimonial-role">Regular Client</p>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <img src="[randomuser.me](https://randomuser.me/api/portraits/men/32.jpg)" alt="Nishaan" class="testimonial-image">
+                <p class="testimonial-text">"I had an amazing experience at IKIGAI Salon! I went in for a haircut and makeup for a party, and the staff truly exceeded my expectations. I left feeling like a million bucks!"</p>
+                <p class="testimonial-author">Nishaan Thakur</p>
+                <p class="testimonial-role">Happy Customer</p>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <img src="[randomuser.me](https://randomuser.me/api/portraits/women/68.jpg)" alt="Gouri" class="testimonial-image">
+                <p class="testimonial-text">"I'm so glad I chose IKIGAI Salon for my hair and makeup before a photo shoot! The stylists here are absolute professionals, and they really know how to bring out the best in you."</p>
+                <p class="testimonial-author">Gouri Das</p>
+                <p class="testimonial-role">Photo Shoot Client</p>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <img src="[randomuser.me](https://randomuser.me/api/portraits/women/89.jpg)" alt="Chandrika" class="testimonial-image">
+                <p class="testimonial-text">"I had my hair and makeup done at IKIGAI Salon for a special occasion, and the results were incredible! The attention to detail and care they put into their work is unmatched."</p>
+                <p class="testimonial-author">Chandrika Desai</p>
+                <p class="testimonial-role">Loyal Customer</p>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" onclick="showTestimonial(0)"></span>
+            <span class="dot" onclick="showTestimonial(1)"></span>
+            <span class="dot" onclick="showTestimonial(2)"></span>
+            <span class="dot" onclick="showTestimonial(3)"></span>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <div class="underline"></div>
+            <p>We'd love to hear from you</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Visit Our Salon</h3>
+                <p>Come experience the IKIGAI difference. Our doors are open and our team is ready to welcome you.</p>
+                <ul class="contact-details">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <span>Near Dynasagar School, Chikhli, Pune 411044</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <span>+91 7499170461</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <span>info@ikigaisalon.com</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <span>Mon - Sat: 9:00 AM - 8:00 PM<br>Sunday: 10:00 AM - 6:00 PM</span>
+                        </div>
+                    </li>
+                </ul>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="contact-form-container">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm" onsubmit="submitContactForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>IKIGAI Salon</h4>
+                <p>Your destination for premium beauty services. We believe in bringing out the best in you with gentle care and professional expertise.</p>
+                <div class="social-links" style="margin-top: 1rem;">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#offers">Special Offers</a></li>
+                    <li><a href="#booking">Book Appointment</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Hair Styling</a></li>
+                    <li><a href="#services">Hair Coloring</a></li>
+                    <li><a href="#services">Facial Treatments</a></li>
+                    <li><a href="#services">Makeup Services</a></li>
+                    <li><a href="#services">Nail Care</a></li>
+                    <li><a href="#services">Skincare</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Working Hours</h4>
+                <ul class="footer-hours">
+                    <li><span>Monday - Friday</span><span>9:00 AM - 8:00 PM</span></li>
+                    <li><span>Saturday</span><span>9:00 AM - 8:00 PM</span></li>
+                    <li><span>Sunday</span><span>10:00 AM - 6:00 PM</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 IKIGAI Unisex Salon. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2><i class="fas fa-user-shield"></i> Admin Dashboard</h2>
+                <button class="close-admin" onclick="closeAdminPanel()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="showAdminTab('bookings')">Bookings</button>
+                <button class="admin-tab" onclick="showAdminTab('customers')">Customers</button>
+                <button class="admin-tab" onclick="showAdminTab('offers')">Manage Offers</button>
+            </div>
+            <div class="admin-content">
+                <!-- Bookings Tab -->
+                <div class="admin-tab-content active" id="bookings-tab">
+                    <h3 style="margin-bottom: 1rem;">Recent Bookings</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Service</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Customers Tab -->
+                <div class="admin-tab-content" id="customers-tab" style="display: none;">
+                    <h3 style="margin-bottom: 1rem;">Customer Database</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Total Visits</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Offers Tab -->
+                <div class="admin-tab-content" id="offers-tab" style="display: none;">
+                    <h3 style="margin-bottom: 1rem;">Manage Special Offers</h3>
+                    <button class="btn-primary" onclick="addNewOffer()" style="margin-bottom: 1rem;">
+                        <i class="fas fa-plus"></i> Add New Offer
+                    </button>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Offer Name</th>
+                                <th>Description</th>
+                                <th>Original Price</th>
+                                <th>Offer Price</th>
+                                <th>Valid Until</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="offersTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="customer-modal" id="customerModal">
+        <div class="customer-details">
+            <div class="customer-header">
+                <div class="customer-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="modalCustomerName">Customer Name</h3>
+                <p id="modalCustomerId">Customer ID: #CUS-XXXXX</p>
+            </div>
+            <div class="customer-body">
+                <div class="detail-row">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value" id="modalPhone">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value" id="modalEmail">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Gender</span>
+                    <span class="detail-value" id="modalGender">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total Visits</span>
+                    <span class="detail-value" id="modalVisits">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total Spent</span>
+                    <span class="detail-value" id="modalSpent">-</span>
+                </div>
+                <div class="customer-history">
+                    <h4>Visit History</h4>
+                    <div id="visitHistory">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="closeCustomerModal()" style="width: 100%; margin-top: 1.5rem;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success message here</span>
+    </div>
+
+    <script>
+        // ==================== DATA STORAGE ====================
+        let bookings = JSON.parse(localStorage.getItem('ikigaiBookings')) || [];
+        let customers = JSON.parse(localStorage.getItem('ikigaiCustomers')) || [];
+        let offers = JSON.parse(localStorage.getItem('ikigaiOffers')) || [
+            {
+                id: 'OFF001',
+                name: 'Bridal Package',
+                description: 'Complete bridal makeover including hair, makeup, and skin prep',
+                originalPrice: 15000,
+                offerPrice: 11999,
+                validUntil: '2026-07-31',
+                badge: 'POPULAR'
+            },
+            {
+                id: 'OFF002',
+                name: 'Hair Spa + Facial Combo',
+                description: 'Rejuvenate your hair and skin with our premium spa combo',
+                originalPrice: 2500,
+                offerPrice: 1799,
+                validUntil: '2026-06-30',
+                badge: '30% OFF'
+            },
+            {
+                id: 'OFF003',
+                name: 'First Visit Special',
+                description: 'Get 20% off on all services for new customers',
+                originalPrice: 1000,
+                offerPrice: 800,
+                validUntil: '2026-12-31',
+                badge: 'NEW'
+            }
+        ];
+
+        // Booking form state
+        let bookingData = {
+            service: '',
+            price: 0,
+            date: '',
+            time: '',
+            firstName: '',
+            lastName: '',
+            phone: '',
+            email: '',
+            gender: '',
+            notes: ''
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+            loadOffers();
+            updateAdminTables();
+            setMinDate();
+            initServiceOptions();
+            initTimeSlots();
+            startTestimonialSlider();
+        });
+
+        function initializePage() {
+            // Smooth scroll for nav links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        // Close mobile menu if open
+                        document.querySelector('.nav-links').classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        // ==================== NAVIGATION ====================
+        function toggleMobileMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // ==================== OFFERS ====================
+        function loadOffers() {
+            const offersGrid = document.getElementById('offersGrid');
+            offersGrid.innerHTML = '';
+            
+            offers.forEach(offer => {
+                const discountPercent = Math.round((1 - offer.offerPrice / offer.originalPrice) * 100);
+                const validDate = new Date(offer.validUntil).toLocaleDateString('en-IN', { 
+                    day: 'numeric', 
+                    month: 'short', 
+                    year: 'numeric' 
+                });
+                
+                offersGrid.innerHTML += `
+                    <div class="offer-card">
+                        <span class="offer-badge">${offer.badge || discountPercent + '% OFF'}</span>
+                        <div class="offer-content">
+                            <h3>${offer.name}</h3>
+                            <p>${offer.description}</p>
+                            <div class="offer-pricing">
+                                <span class="original-price">₹${offer.originalPrice.toLocaleString()}</span>
+                                <span class="offer-price">₹${offer.offerPrice.toLocaleString()}</span>
+                            </div>
+                            <p class="offer-validity"><i class="fas fa-calendar-alt"></i> Valid until ${validDate}</p>
+                            <button class="btn-primary" onclick="bookOffer('${offer.name}', ${offer.offerPrice})" style="width: 100%; margin-top: 1rem;">Book Now</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function bookOffer(offerName, price) {
+            bookingData.service = offerName;
+            bookingData.price = price;
+            document.querySelector(`[data-service="${offerName}"]`)?.classList.add('selected');
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            showToast(`${offerName} selected! Complete your booking.`, 'success');
+        }
+
+        // ==================== BOOKING SYSTEM ====================
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+            document.getElementById('bookingDate').value = today;
+        }
+
+        function initServiceOptions() {
+            document.querySelectorAll('.service-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    bookingData.service = this.dataset.service;
+                    bookingData.price = parseInt(this.dataset.price);
+                });
+            });
+        }
+
+        function initTimeSlots() {
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    if (this.classList.contains('unavailable')) return;
+                    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                    bookingData.time = this.dataset.time;
+                });
+            });
+        }
+
+        function updateTimeSlots() {
+            const slots = document.querySelectorAll('.time-slot');
+            slots.forEach(slot => {
+                slot.classList.remove('unavailable');
+                // Randomly mark some as unavailable for demo
+                if (Math.random() > 0.7) {
+                    slot.classList.add('unavailable');
+                }
+            });
+        }
+
+        function selectServiceForBooking(serviceName, price) {
+            bookingData.service = serviceName;
+            bookingData.price = price;
+            
+            // Select the service option in the booking form
+            document.querySelectorAll('.service-option').forEach(option => {
+                if (option.dataset.service === serviceName) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function nextStep(currentStep) {
+            // Validation
+            if (currentStep === 1) {
+                if (!bookingData.service) {
+                    showToast('Please select a service', 'error');
+                    return;
+                }
+            } else if (currentStep === 2) {
+                bookingData.date = document.getElementById('bookingDate').value;
+                if (!bookingData.date || !bookingData.time) {
+                    showToast('Please select date and time', 'error');
+                    return;
+                }
+            } else if (currentStep === 3) {
+                bookingData.firstName = document.getElementById('firstName').value;
+                bookingData.lastName = document.getElementById('lastName').value;
+                bookingData.phone = document.getElementById('phone').value;
+                bookingData.email = document.getElementById('email').value;
+                bookingData.gender = document.getElementById('gender').value;
+                bookingData.notes = document.getElementById('notes').value;
+                
+                if (!bookingData.firstName || !bookingData.lastName || !bookingData.phone || !bookingData.email) {
+                    showToast('Please fill in all required fields', 'error');
+                    return;
+                }
+                
+                // Update summary
+                document.getElementById('summaryService').textContent = bookingData.service;
+                document.getElementById('summaryDate').textContent = new Date(bookingData.date).toLocaleDateString('en-IN', { 
+                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' 
+                });
+                document.getElementById('summaryTime').textContent = bookingData.time;
+                document.getElementById('summaryName').textContent = `${bookingData.firstName} ${bookingData.lastName}`;
+                document.getElementById('summaryContact').textContent = `${bookingData.phone} | ${bookingData.email}`;
+                document.getElementById('summaryPrice').textContent = `₹${bookingData.price.toLocaleString()}+`;
+            }
+            
+            // Update steps UI
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}`).classList.add('completed');
+            document.getElementById(`step${currentStep + 1}`).classList.add('active');
+            
+            // Show next form
+            document.getElementById(`form${currentStep}`).classList.remove('active');
+            document.getElementById(`form${currentStep + 1}`).classList.add('active');
+        }
+
+        function prevStep(currentStep) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep - 1}`).classList.remove('completed');
+            document.getElementById(`step${currentStep - 1}`).classList.add('active');
+            
+            document.getElementById(`form${currentStep}`).classList.remove('active');
+            document.getElementById(`form${currentStep - 1}`).classList.add('active');
+        }
+
+        function confirmBooking() {
+            const bookingId = 'IKG-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+            
+            // Create booking record
+            const newBooking = {
+                id: bookingId,
+                ...bookingData,
+                status: 'Confirmed',
+                createdAt: new Date().toISOString()
+            };
+            
+            bookings.push(newBooking);
+            localStorage.setItem('ikigaiBookings', JSON.stringify(bookings));
+            
+            // Add/update customer
+            let customer = customers.find(c => c.phone === bookingData.phone);
+            if (customer) {
+                customer.visits++;
+                customer.totalSpent += bookingData.price;
+                customer.history.push({
+                    date: bookingData.date,
+                    service: bookingData.service,
+                    amount: bookingData.price
+                });
+            } else {
+                customer = {
+                    id: 'CUS-' + Math.random().toString(36).substr(2, 5).toUpperCase(),
+                    firstName: bookingData.firstName,
+                    lastName: bookingData.lastName,
+                    phone: bookingData.phone,
+                    email: bookingData.email,
+                    gender: bookingData.gender,
+                    visits: 1,
+                    totalSpent: bookingData.price,
+                    history: [{
+                        date: bookingData.date,
+                        service: bookingData.service,
+                        amount: bookingData.price
+                    }]
+                };
+                customers.push(customer);
+            }
+            localStorage.setItem('ikigaiCustomers', JSON.stringify(customers));
+            
+            // Update UI
+            document.getElementById('bookingIdDisplay').textContent = `Booking ID: #${bookingId}`;
+            document.getElementById('step4').classList.remove('active');
+            document.getElementById('step4').classList.add('completed');
+            document.getElementById('form4').classList.remove('active');
+            document.getElementById('formSuccess').classList.add('active');
+            
+            updateAdminTables();
+            showToast('Booking confirmed successfully!', 'success');
+        }
+
+        function resetBooking() {
+            // Reset booking data
+            bookingData = {
+                service: '', price: 0, date: '', time: '',
+                firstName: '', lastName: '', phone: '', email: '', gender: '', notes: ''
+            };
+            
+            // Reset form fields
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('gender').value = '';
+            document.getElementById('notes').value = '';
+            
+            // Reset UI
+            document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            document.querySelectorAll('.step').forEach((s, i) => {
+                s.classList.remove('active', 'completed');
+                if (i === 0) s.classList.add('active');
+            });
+            document.querySelectorAll('.booking-form').forEach((f, i) => {
+                f.classList.remove('active');
+                if (i === 0) f.classList.add('active');
+            });
+            
+            setMinDate();
+        }
+
+        // ==================== ADMIN PANEL ====================
+        function openAdminPanel() {
+            document.getElementById('adminPanel').classList.add('active');
+            updateAdminTables();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+
+        function showAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.admin-tab-content').forEach(content => content.style.display = 'none');
+            
+            event.target.classList.add('active');
+            document.getElementById(`${tabName}-tab`).style.display = 'block';
+        }
+
+        function updateAdminTables() {
+            // Update bookings table
+            const bookingsBody = document.getElementById('bookingsTableBody');
+            bookingsBody.innerHTML = '';
+            
+            bookings.slice().reverse().forEach(booking => {
+                const statusClass = booking.status === 'Confirmed' ? 'status-confirmed' : 
+                                   booking.status === 'Completed' ? 'status-completed' : 'status-pending';
+                bookingsBody.innerHTML += `
+                    <tr>
+                        <td><strong>#${booking.id}</strong></td>
+                        <td>${booking.firstName} ${booking.lastName}</td>
+                        <td>${booking.service}</td>
+                        <td>${new Date(booking.date).toLocaleDateString('en-IN')} at ${booking.time}</td>
+                        <td><span class="status-badge ${statusClass}">${booking.status}</span></td>
+                        <td>
+                            <button class="action-btn" onclick="updateBookingStatus('${booking.id}', 'Completed')" title="Mark Complete">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="action-btn" onclick="deleteBooking('${booking.id}')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            // Update customers table
+            const customersBody = document.getElementById('customersTableBody');
+            customersBody.innerHTML = '';
+            
+            customers.forEach(customer => {
+                customersBody.innerHTML += `
+                    <tr>
+                        <td><strong>#${customer.id}</strong></td>
+                        <td>${customer.firstName} ${customer.lastName}</td>
+                        <td>${customer.phone}</td>
+                        <td>${customer.email}</td>
+                        <td>${customer.visits}</td>
+                        <td>
+                            <button class="action-btn" onclick="viewCustomer('${customer.id}')" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            // Update offers table
+            const offersBody = document.getElementById('offersTableBody');
+            offersBody.innerHTML = '';
+            
+            offers.forEach(offer => {
+                offersBody.innerHTML += `
+                    <tr>
+                        <td>${offer.name}</td>
+                        <td>${offer.description.substring(0, 40)}...</td>
+                        <td>₹${offer.originalPrice.toLocaleString()}</td>
+                        <td>₹${offer.offerPrice.toLocaleString()}</td>
+                        <td>${new Date(offer.validUntil).toLocaleDateString('en-IN')}</td>
+                        <td>
+                            <button class="action-btn" onclick="deleteOffer('${offer.id}')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function updateBookingStatus(bookingId, newStatus) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (booking) {
+                booking.status = newStatus;
+                localStorage.setItem('ikigaiBookings', JSON.stringify(bookings));
+                updateAdminTables();
+                showToast(`Booking ${bookingId} marked as ${newStatus}`, 'success');
+            }
+        }
+
+        function deleteBooking(bookingId) {
+            if (confirm('Are you sure you want to delete this booking?')) {
+                bookings = bookings.filter(b => b.id !== bookingId);
+                localStorage.setItem('ikigaiBookings', JSON.stringify(bookings));
+                updateAdminTables();
+                showToast('Booking deleted', 'success');
+            }
+        }
+
+        function viewCustomer(customerId) {
+            const customer = customers.find(c => c.id === customerId);
+            if (customer) {
+                document.getElementById('modalCustomerName').textContent = `${customer.firstName} ${customer.lastName}`;
+                document.getElementById('modalCustomerId').textContent = `Customer ID: #${customer.id}`;
+                document.getElementById('modalPhone').textContent = customer.phone;
+                document.getElementById('modalEmail').textContent = customer.email;
+                document.getElementById('modalGender').textContent = customer.gender || 'Not specified';
+                document.getElementById('modalVisits').textContent = customer.visits;
+                document.getElementById('modalSpent').textContent = `₹${customer.totalSpent.toLocaleString()}`;
+                
+                const historyDiv = document.getElementById('visitHistory');
+                historyDiv.innerHTML = '';
+                customer.history.forEach(visit => {
+                    historyDiv.innerHTML += `
+                        <div class="history-item">
+                            <span>${visit.service}</span>
+                            <span>${new Date(visit.date).toLocaleDateString('en-IN')} - ₹${visit.amount}</span>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('customerModal').classList.add('active');
+            }
+        }
+
+        function closeCustomerModal() {
+            document.getElementById('customerModal').classList.remove('active');
+        }
+
+        function addNewOffer() {
+            const name = prompt('Offer Name:');
+            if (!name) return;
+            
+            const description = prompt('Description:');
+            const originalPrice = parseInt(prompt('Original Price (₹):') || 0);
+            const offerPrice = parseInt(prompt('Offer Price (₹):') || 0);
+            const validUntil = prompt('Valid Until (YYYY-MM-DD):');
+            
+            if (name && originalPrice && offerPrice && validUntil) {
+                offers.push({
+                    id: 'OFF' + Math.random().toString(36).substr(2, 3).toUpperCase(),
+                    name,
+                    description,
+                    originalPrice,
+                    offerPrice,
+                    validUntil,
+                    badge: 'NEW'
+                });
+                localStorage.setItem('ikigaiOffers', JSON.stringify(offers));
+                loadOffers();
+                updateAdminTables();
+                showToast('New offer added successfully!', 'success');
+            }
+        }
+
+        function deleteOffer(offerId) {
+            if (confirm('Are you sure you want to delete this offer?')) {
+                offers = offers.filter(o => o.id !== offerId);
+                localStorage.setItem('ikigaiOffers', JSON.stringify(offers));
+                loadOffers();
+                updateAdminTables();
+                showToast('Offer deleted', 'success');
+            }
+        }
+
+        // ==================== TESTIMONIALS ====================
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            const testimonials = document.querySelectorAll('.testimonial');
+            const dots = document.querySelectorAll('.dot');
+            
+            testimonials.forEach(t => t.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            
+            currentTestimonial = index;
+            testimonials[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        function startTestimonialSlider() {
+            setInterval(() => {
+                const testimonials = document.querySelectorAll('.testimonial');
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }, 5000);
+        }
+
+        // ==================== CONTACT FORM ====================
+        function submitContactForm(event) {
+            event.preventDefault();
+            showToast('Thank you for your message! We\'ll get back to you soon.', 'success');
+            event.target.reset();
+        }
+
+        // ==================== TOAST NOTIFICATIONS ====================
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ==================== NAVBAR SCROLL EFFECT ====================
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 5%';
+                navbar.style.boxShadow = '0 5px 30px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.padding = '1rem 5%';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Close modals on outside click
+        document.getElementById('adminPanel').addEventListener('click', function(e) {
+            if (e.target === this) closeAdminPanel();
+        });
+
+        document.getElementById('customerModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCustomerModal();
+        });
+    </script>
+</body>
+</html>
